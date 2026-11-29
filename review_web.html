@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clinical Document Review</title>
+<style>
+:root{color-scheme:light;--bg:#edf2ef;--paper:#fff;--ink:#132b26;--muted:#4a625b;--edge:#d1dfd8;--accent:#0c6a53;--accent-dark:#0c5545;--soft:#e2f2eb;--warn:#815015;--warm:#fff0d6;--error:#9a3225;--danger:#fce9e4}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,sans-serif}button,input,select,textarea{font:inherit}
+header{background:#122e28;color:white;padding:27px 0 30px}.wrap{width:min(1480px,calc(100% - 64px));margin:auto}.header-row,.bar,.split,.field-head,.action-row,.review-row,.export-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.header-row{justify-content:space-between}.eyebrow{margin:0 0 3px;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#9edaC5}h1{font:clamp(1.7rem,3vw,2.55rem)/1.12 Georgia,serif;margin:0}h2,h3,p{margin:0}h2{font-size:1.15rem}h3{font-size:1rem}.sub{color:#c5ddd4;margin-top:6px}.badge,.chip,.state{border-radius:6px;font-size:.8rem;font-weight:700;padding:4px 9px;white-space:nowrap}.badge{background:#23483e;color:#dff4eb}.panel{background:var(--paper);border:1px solid var(--edge);border-radius:12px}.bar{margin:18px 0 14px;padding:13px 16px;justify-content:space-between}.bar .actions{flex:1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}.bar label{font-weight:650}.bar select{max-width:160px}
+button,.button,select{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--edge);background:white;color:var(--ink);border-radius:7px;padding:7px 12px;text-decoration:none;cursor:pointer;font-weight:650}button:hover,.button:hover{background:var(--soft);border-color:#93b7aa}button.primary,.button.primary{background:var(--accent-dark);border-color:var(--accent-dark);color:white}button.primary:hover{background:var(--accent)}button:disabled,.button[aria-disabled=true]{opacity:.5;cursor:not-allowed}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.button:focus-visible{outline:3px solid #66bfa4;outline-offset:2px}
+.timer{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:650;white-space:nowrap}.status{padding:10px 13px;border-radius:8px;background:var(--soft);margin:0 0 14px;min-height:44px}.status.error,.inline.error{background:var(--danger);color:var(--error)}.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);gap:16px;min-height:63vh;align-items:start}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:14px 17px;border-bottom:1px solid var(--edge)}.panel-head small,.quiet{color:var(--muted)}.source-scroll,.draft-scroll{max-height:64vh;overflow:auto;padding:14px 16px;scrollbar-color:#9eb5aa transparent}.source-note{color:var(--muted);margin-bottom:10px}.passage{display:grid;grid-template-columns:46px 1fr;gap:9px;padding:11px 10px;border:1px solid transparent;border-radius:8px;line-height:1.54}.passage+ .passage{margin-top:3px}.passage.active{background:var(--soft);border-color:#9fbfb2}.source-id{font-family:ui-monospace,monospace;font-weight:750;color:var(--accent);align-self:start;padding:2px 4px}.source-text{white-space:pre-wrap}.passage-actions{grid-column:2;margin-top:1px}.passage-actions button{padding:4px 7px;font-size:.78rem}.empty{padding:22px;color:var(--muted)}
+.navigation{display:flex;gap:6px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--edge)}.navigation button{font:700 13px ui-monospace,monospace;padding:5px 9px}.navigation button.active{background:var(--accent-dark);border-color:var(--accent-dark);color:white}.navigation button.done:not(.active){background:var(--soft);color:var(--accent-dark)}.field-head{justify-content:space-between;margin-bottom:11px}.field-head h3{font-size:1.12rem}.state{background:#edf1ef;color:var(--muted)}.state.open{background:var(--warm);color:var(--warn)}.state.done{background:var(--soft);color:var(--accent)}.editor-label{display:block;font-size:.84rem;font-weight:700;margin:8px 0 5px}textarea{display:block;width:100%;resize:vertical;padding:9px 11px;border:1px solid #afc3ba;border-radius:8px;color:var(--ink);background:white;line-height:1.5}.wording{min-height:103px}.quote-editor{min-height:61px;font-size:.87rem}.evidence-box{margin:9px 0;padding:8px 9px;border:1px solid var(--edge);border-radius:8px;background:#f8faf9}.split{justify-content:space-between}.source-link{padding:4px 9px;background:var(--soft);color:var(--accent-dark)}.remove{padding:3px 8px;font-size:.8rem}.inline{border-radius:6px;padding:6px 8px;margin:8px 0;color:var(--muted);font-size:.85rem}.review-row{justify-content:space-between;margin-top:13px}.review-row label{display:flex;gap:5px;align-items:center;font-weight:650}.review-row input{accent-color:var(--accent-dark)}.same{font-size:.8rem;color:var(--muted)}
+.export-panel{padding:14px 16px;margin:15px 0 28px}.export-head{justify-content:space-between}.export-head h2{font-size:1rem}.export-head p{color:var(--muted);font-size:.85rem}.export-text{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;border:1px solid var(--edge);background:#f5f8f6;max-height:48vh;overflow:auto;padding:12px;border-radius:7px}.file-button{display:none}[hidden]{display:none!important}
+@media(max-width:800px){.wrap{width:calc(100% - 24px)}.workspace{grid-template-columns:1fr}.source-scroll{max-height:35vh}.draft-scroll{max-height:none}header{padding:20px 0}.bar{align-items:flex-start}.timer{margin-top:5px}.export-panel{margin-bottom:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap header-row"><div><p class="eyebrow">Clinical Document AI</p><h1>Source &amp; draft review</h1><p class="sub">Review German session notes alongside their source evidence.</p></div><span class="badge">Local prototype · Synthetic cases</span></div></header>
+<main class="wrap">
+  <div class="bar panel">
+    <div class="actions">
+      <label for="case-list">Case</label><select id="case-list" aria-label="Case"></select>
+      <button id="open-case">Open case</button>
+      <button class="primary" id="generate" disabled>Generate with Qwen3-4B</button>
+      <button id="import" disabled>Import draft JSON</button><input id="file" type="file" accept=".json,application/json" hidden>
+    </div>
+    <output class="timer" id="timer">Elapsed 00:00</output>
+  </div>
+  <p id="status" class="status" role="status">Loading local case list…</p>
+  <div class="workspace">
+    <section class="panel" aria-labelledby="source-title">
+      <div class="panel-head"><h2 id="source-title">Original note</h2><small id="source-count"></small></div>
+      <div id="source" class="source-scroll"><p class="empty">Open a case to see its original note.</p></div>
+    </section>
+    <section class="panel" aria-labelledby="draft-title">
+      <div class="panel-head"><h2 id="draft-title">Structured draft</h2><small id="review-count">0 / 5 confirmed</small></div>
+      <div id="fields" class="navigation" aria-label="Draft fields" hidden></div>
+      <div id="editor" class="draft-scroll"><p class="empty">Open a case, then enter a draft manually, import JSON, or generate it locally.</p></div>
+    </section>
+  </div>
+  <section class="panel export-panel">
+    <div class="export-head"><div><h2>Reviewed Markdown</h2><p>Confirm all five fields to export. The export includes source notes and revision history.</p></div>
+      <div class="action-row"><button id="export" class="primary" disabled>Export confirmed Markdown</button><a id="download" class="button" hidden>Download Markdown</a><button id="stop" hidden>Finish verification</button></div></div>
+    <pre id="preview" class="export-text" hidden></pre>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const text = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const state = { session:null, caseId:null, segments:{}, records:[], accepted:new Set(), index:0, active:null, busy:false, started:null, elapsed:null, blob:null, exported:false };
+const current = () => state.records[state.index];
+
+async function api(path, params) {
+  const response = await fetch('/api/'+path, params === undefined ? undefined : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params)});
+  const data = await response.json();
+  if (!response.ok) throw new Error(data.error || response.statusText);
+  return data;
+}
+function status(message, error=false) {
+  $('status').textContent=message;
+  $('status').classList.toggle('error', error);
+}
+function navigateState() {
+  $('case-list').disabled = state.busy || !$('case-list').options.length;
+  $('open-case').disabled = state.busy || !$('case-list').options.length;
+  $('generate').disabled = !state.session || state.busy;
+  $('import').disabled = !state.session || state.busy;
+  $('export').disabled = state.busy || state.accepted.size !== 5;
+  $('review-count').textContent = state.accepted.size+' / 5 confirmed';
+}
+function clearExport(){
+  if(state.blob) URL.revokeObjectURL(state.blob);
+  state.blob=null;state.exported=false;
+  $('download').hidden=true;$('stop').hidden=true;$('preview').hidden=true;
+}
+function updateTimer(){
+  const seconds=state.started===null?0:Math.floor((state.elapsed ?? (performance.now()-state.started))/1000);
+  $('timer').textContent='Elapsed '+String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+}
+setInterval(updateTimer,300);
+
+function renderSources(source){
+  const intro=source.split(/\r?\n/).filter(line=>line.trim() && !/^\s*\[S\d+\]/.test(line)).join(' ');
+  $('source').innerHTML='<p class="source-note">'+text(intro)+'</p>'+Object.entries(state.segments).map(([id,quote])=>
+    '<article class="passage" id="passage-'+id+'"><span class="source-id">'+id+'</span><div class="source-text" lang="de">'+text(quote)+'</div><div class="passage-actions"><button data-evidence="'+id+'">Add to current field</button></div></article>').join('');
+  $('source-count').textContent=Object.keys(state.segments).length+' passages';
+  $('source').scrollTop=0;
+}
+function focusSource(id, scroll=true){
+  state.active=id;
+  for(const card of $('source').querySelectorAll('.passage')) card.classList.toggle('active',card.id==='passage-'+id);
+  if(id && scroll) $('passage-'+id)?.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function confirmationMessage(record){
+  if(!record.text.trim()) return record.id+': enter reviewed wording.';
+  if(!record.source_ids.length && !record.is_open) return record.id+': add evidence or mark the field open.';
+  const extraKeys=Object.keys(record.source_quotes).filter(id=>!record.source_ids.includes(id));
+  if(extraKeys.length) return record.id+': quote keys outside the citation list: '+extraKeys.join(', ')+'. Remove them before confirming.';
+  for(const id of record.source_ids){
+    const quotes=record.source_quotes[id]||[];
+    if(!Object.hasOwn(state.segments,id) || !quotes.length || quotes.some(q=>!q.trim() || !state.segments[id].includes(q)))
+      return record.id+': check the verbatim quote for '+id+'.';
+  }
+  return null;
+}
+function renderFields(){
+  $('fields').hidden = !state.records.length;
+  $('fields').innerHTML=state.records.map((r,i)=>'<button data-field="'+i+'" class="'+(i===state.index?'active ':'')+(state.accepted.has(r.id)?'done':'')+'">'+r.id+(state.accepted.has(r.id)?' ✓':'')+'</button>').join('');
+  navigateState();
+}
+function renderEditor(){
+  renderFields();
+  const r=current();
+  if(!r) return;
+  const accepted=state.accepted.has(r.id);
+  const missing=Object.keys(r.source_quotes).filter(id=>!r.source_ids.includes(id));
+  const ids=[...new Set([...r.source_ids,...missing])];
+  $('editor').innerHTML=
+    '<div class="field-head"><h3 lang="de">'+r.id+' · '+text(r.field)+'</h3><span id="field-state" class="state">'+(accepted?'Confirmed':r.is_open?'Open point':'Review pending')+'</span></div>'+
+    '<label class="editor-label" for="wording">Reviewed wording</label><textarea id="wording" class="wording" lang="de">'+text(r.text)+'</textarea>'+
+    '<p class="editor-label">Source evidence <span class="same">· one verbatim quote per line</span></p>'+
+    (ids.length? ids.map((id,i)=>'<div class="evidence-box"><div class="split"><button class="source-link" data-focus="'+i+'">'+text(id)+'</button><button class="remove" data-remove="'+i+'">Remove</button></div><textarea class="quote-editor" data-quote="'+i+'" aria-label="Quote for '+text(id)+'" lang="de">'+text((r.source_quotes[id]||[]).join('\n'))+'</textarea></div>').join(''):'<p class="quiet same">Choose “Add to current field” under a source passage.</p>')+
+    '<div class="review-row"><label><input type="checkbox" id="is-open" '+(r.is_open?'checked':'')+'> Keep this field open</label>'+
+    '<button id="confirm-field" class="primary">'+(accepted?'Confirmed':'Confirm '+r.id)+'</button></div>'+
+    '<p id="field-error" class="inline" hidden></p>';
+
+  function invalidate(){
+    state.accepted.delete(r.id); clearExport(); renderFields(); syncField();
+  }
+  function syncField(){
+    const done=state.accepted.has(r.id);
+    $('field-state').textContent=done?'Confirmed':r.is_open?'Open point':'Review pending';
+    $('field-state').className='state'+(done?' done':r.is_open?' open':'');
+    $('confirm-field').textContent=done?'Confirmed':'Confirm '+r.id;
+    $('confirm-field').disabled=state.busy || done;
+    $('field-error').hidden=true;
+  }
+  $('wording').addEventListener('input',e=>{r.text=e.target.value;invalidate()});
+  $('is-open').addEventListener('change',e=>{r.is_open=e.target.checked;invalidate()});
+  for(const area of $('editor').querySelectorAll('[data-quote]')) area.oninput=e=>{
+    const id=ids[Number(area.dataset.quote)];
+    const parts=e.target.value.split(/\r?\n/).filter(q=>q.trim());
+    Object.defineProperty(r.source_quotes,id,{value:parts,enumerable:true,configurable:true,writable:true});
+    invalidate();
+  };
+  for(const button of $('editor').querySelectorAll('[data-focus]')) button.onclick=()=>focusSource(ids[Number(button.dataset.focus)]);
+  for(const button of $('editor').querySelectorAll('[data-remove]')) button.onclick=()=>{
+    const id=ids[Number(button.dataset.remove)];
+    r.source_ids=r.source_ids.filter(value=>value!==id);
+    delete r.source_quotes[id];
+    invalidate();renderEditor();
+  };
+  $('confirm-field').onclick=()=>{
+    const error=confirmationMessage(r);
+    if(error){const message=$('field-error');message.textContent=error;message.classList.add('error');message.hidden=false;return;}
+    state.accepted.add(r.id);renderFields();syncField();
+    status(r.id+' confirmed.'+(state.accepted.size===5?' All fields are ready to export.':''));
+  };
+  for(const control of $('editor').querySelectorAll('textarea,input,button')) control.disabled=state.busy;
+  for(const button of $('source').querySelectorAll('[data-evidence]')) button.disabled=state.busy;
+  syncField();
+}
+$('fields').onclick=e=>{
+  const button=e.target.closest('[data-field]');
+  if(!button||state.busy)return;
+  state.index=Number(button.dataset.field);renderEditor();focusSource(current().source_ids[0]||null);
+};
+$('source').onclick=e=>{
+  const button=e.target.closest('[data-evidence]');
+  if(!button || state.busy || !current()) return;
+  const id=button.dataset.evidence, r=current();
+  if(!r.source_ids.includes(id))r.source_ids.push(id);
+  if(!r.source_quotes[id]?.length)r.source_quotes[id]=[state.segments[id]];
+  state.accepted.delete(r.id);clearExport();renderEditor();focusSource(id);
+};
+function replaceDraft(records){
+  state.records=records;state.index=0;state.accepted.clear();clearExport();renderEditor();
+  focusSource(current().source_ids[0]||null);
+}
+async function task(work){
+  if(state.busy) return;
+  state.busy=true;navigateState();renderEditor();
+  try {await work()} catch(error){status(error.message,true)}
+  finally{state.busy=false;navigateState();renderEditor()}
+}
+$('open-case').onclick=()=>task(async()=>{
+  if(state.session && !state.exported && state.records.some(r=>r.text) && !confirm('Open a new session and discard the current on-screen review?'))return;
+  const data=await api('open',{case:$('case-list').value});
+  state.session=data.session;state.caseId=data.case;state.segments=data.segments;
+  state.started=performance.now();state.elapsed=null;updateTimer();
+  renderSources(data.source);replaceDraft(data.records);
+  status(data.case+' opened. Enter a manual draft, import JSON, or generate a local draft.');
+});
+$('generate').onclick=()=>task(async()=>{
+  if(state.records.some(r=>r.text) && !confirm('Replace the current on-screen draft with a newly generated draft?'))return;
+  status('Generating a draft with local Qwen3-4B. You can read the note while it runs.');
+  const data=await api('generate',{session:state.session});
+  replaceDraft(data.records);
+  status('Model draft ready · '+data.generation_seconds.toFixed(1)+' s. Original draft saved to cases/'+data.filename+'.');
+});
+$('import').onclick=()=>$('file').click();
+$('file').onchange=()=>task(async()=>{
+  const file=$('file').files[0];$('file').value='';
+  if(!file)return;
+  if(state.records.some(r=>r.text) && !confirm('Replace the current on-screen draft with this saved draft?'))return;
+  const data=await api('import',{session:state.session,records:JSON.parse(await file.text())});
+  replaceDraft(data.records);status('Draft imported. Verify each field against its source.');
+});
+$('export').onclick=()=>task(async()=>{
+  const accepted=state.records.map(r=>r.id).filter(id=>state.accepted.has(id));
+  const data=await api('export',{session:state.session,records:state.records,accepted});
+  clearExport();
+  state.exported=true;
+  state.blob=URL.createObjectURL(new Blob([data.markdown],{type:'text/markdown;charset=utf-8'}));
+  $('download').href=state.blob;$('download').download=data.filename;$('download').hidden=false;
+  $('preview').textContent=data.markdown;$('preview').hidden=false;
+  $('stop').hidden=state.elapsed!==null;
+  status('Saved to exports/'+data.filename+'. Check the export below.');
+  $('preview').scrollIntoView({block:'nearest'});
+});
+$('stop').onclick=()=>{
+  state.elapsed=performance.now()-state.started;updateTimer();$('stop').hidden=true;
+  status('Verification finished · '+(state.elapsed/1000).toFixed(1)+' s total.');
+};
+api('cases').then(({cases})=>{
+  for(const caseId of cases)$('case-list').add(new Option(caseId,caseId));
+  if(cases.includes('SYN-06'))$('case-list').value='SYN-06';
+  navigateState();
+  status(cases.length?'Choose a case to start reviewing.':'No cases found. Add numbered SYN-*.txt files to the project’s cases folder.');
+}).catch(error=>status(error.message,true));
+</script>
+</body>
+</html>

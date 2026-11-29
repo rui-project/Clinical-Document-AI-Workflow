@@ -1,0 +1,53 @@
+Überführe die am Ende eingefügte vollständig synthetische Gesprächsnotiz in einen deutschsprachigen Dokumentationsentwurf. Antworte ausschließlich mit einem gültigen JSON-Array aus genau fünf Objekten ohne Markdown-Codeblock. Verwende die unten vorgegebene Reihenfolge sowie dieselben IDs und Feldnamen.
+
+- text: Gib nur den Inhalt der Notiz in eigenen Worten wieder. Erhalte Sprecherzuordnung, Zeitangaben, Einschränkungen und Ausnahmen. Keine Diagnose, Risikobewertung, Empfehlung oder ergänzte Tatsache.
+- source_ids: Liste der tatsächlich verwendeten Abschnittsnummern (z. B. ["S2"]).
+- source_quotes: Objekt mit genau denselben IDs als Schlüsseln. Jeder Wert ist eine Liste nicht leerer, wörtlicher Ausschnitte aus dem jeweiligen Abschnitt. Behalte auch Satzzeichen bei. Belege alle Aussagen.
+- is_open: true bei fehlenden, unklaren oder widersprüchlichen Angaben, sonst false. Bei fehlender Angabe verwende "Nicht angegeben.", [] und {}. Bei Widersprüchen nenne beide Angaben mit ihren Belegen und lass die Frage offen.
+
+JSON-Vorlage:
+[
+  {
+    "id": "D1",
+    "field": "Gesprächsdatum",
+    "text": "",
+    "source_ids": [],
+    "source_quotes": {},
+    "is_open": false
+  },
+  {
+    "id": "D2",
+    "field": "Anlass / berichtete Beschwerden",
+    "text": "",
+    "source_ids": [],
+    "source_quotes": {},
+    "is_open": false
+  },
+  {
+    "id": "D3",
+    "field": "Beginn / zeitlicher Verlauf",
+    "text": "",
+    "source_ids": [],
+    "source_quotes": {},
+    "is_open": false
+  },
+  {
+    "id": "D4",
+    "field": "Alltag / Belastungen",
+    "text": "",
+    "source_ids": [],
+    "source_quotes": {},
+    "is_open": false
+  },
+  {
+    "id": "D5",
+    "field": "Genanntes Anliegen",
+    "text": "",
+    "source_ids": [],
+    "source_quotes": {},
+    "is_open": false
+  }
+]
+
+Originalnotiz:
+[Hier die vollständige SYN-06-Originalnotiz einfügen.]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "D1",
+    "field": "Gesprächsdatum",
+    "text": "Gespräch am 20.11.2026",
+    "source_ids": [
+      "S1"
+    ],
+    "source_quotes": {
+      "S1": [
+        "Erstgespräch am 20.11.2026."
+      ]
+    },
+    "is_open": false
+  },
+  {
+    "id": "D2",
+    "field": "Anlass / berichtete Beschwerden",
+    "text": "Person G berichtet über eine Sammelbestellung für den Spieleverein, bei der sie die Stückzahlen und Adressen mehrmals überprüft. Sie speichert die Bestellung als Entwurf und schickt sie erst am folgenden Vormittag ab. Dieses Verhalten kommt nur bei Bestellungen für sich selbst vor.",
+    "source_ids": [
+      "S1"
+    ],
+    "source_quotes": {
+      "S1": [
+        "Vor einer Sammelbestellung für den Spieleverein überprüfe ich die Stückzahlen und Adressen mehrmals. Oft speichere ich die Bestellung als Entwurf und schicke sie erst am folgenden Vormittag ab. Bei Bestellungen nur für mich kommt das selten vor."
+      ]
+    },
+    "is_open": false
+  },
+  {
+    "id": "D3",
+    "field": "Beginn / zeitlicher Verlauf",
+    "text": "Person G berichtet, dass sie eine Sammelbestellung bis zum nächsten Vormittag liegen gelassen hat. Sie gibt zwei unterschiedliche Zeitangaben an: eine von ungefähr fünf Wochen und eine von ungefähr neun Wochen. Die Abweichung wird nicht geklärt.",
+    "source_ids": [
+      "S2",
+      "S3"
+    ],
+    "source_quotes": {
+      "S2": [
+        "Vor ungefähr fünf Wochen habe ich zum ersten Mal eine Sammelbestellung bis zum nächsten VormVerlauf",
+        "S3]: ["
+      ],
+      "is_open": [
+        "S2",
+        "S3"
+      ]
+    },
+    "is_open": true
+  },
+  {
+    "id": "D4",
+    "field": "Alltag / Belastungen",
+    "text": "Person G trifft sich zweimal im Monat mit dem Spieleverein. Seit dem Sommer übernimmt sie gelegentlich Sammelbestellungen. Der Verein trifft sich meistens am Freitagabend.",
+    "source_ids": [
+      "S4"
+    ],
+    "source_quotes": {
+      "S4": [
+        "Person G trifft sich zweimal im Monat mit dem Spieleverein. Seit dem Sommer übernimmt sie gelegentlich Sammelbestellungen. Der Verein trifft sich meistens am Freitagabend."
+      ]
+    },
+    "is_open": false
+  },
+  {
+    "id": "D5",
+    "field": "Genanntes Anliegen",
+    "text": "Person G hat keine konkrete Beschwerde genannt, sondern berichtet über ein Verhalten bei Sammelbestellungen. Das Anliegen ist nicht klar definiert.",
+    "source_ids": [],
+    "source_quotes": {},
+    "is_open": true
+  }
+]
